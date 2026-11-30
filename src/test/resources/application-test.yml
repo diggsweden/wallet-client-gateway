@@ -6,13 +6,16 @@ spring:
   config:
     import: optional:classpath:application-main.yml
 
+management:
+  server:
+    port: 0
+
 # Application Properties
 properties:
   apisecret: my_secret_key
   oldapisecret: my_old_secret_key
   public-paths:
     - "/"
-    - "/actuator/**"
     - "/api-info"
     - "/wallet-client-gateway-openapi-*.yaml"
     - "/v3/api-docs/**"

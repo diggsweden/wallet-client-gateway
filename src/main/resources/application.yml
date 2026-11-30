@@ -9,7 +9,6 @@ properties:
   # Truly public paths - no authentication required
   public-paths:
     - "/"
-    - "/actuator/**"
     - "/api-info"
     - "/wallet-client-gateway-openapi-*.yaml"
     - "/v3/api-docs/**"
@@ -67,6 +66,9 @@ spring:
 
 # Management and Monitoring
 management:
+  # Actuator is served only on this port, without authentication; keep it off the public ingress
+  server:
+    port: 8081
   endpoints:
     web:
       exposure:

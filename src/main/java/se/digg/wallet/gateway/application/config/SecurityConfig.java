@@ -13,6 +13,9 @@ import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.ObjectProvider;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
+import org.springframework.core.Ordered;
+import org.springframework.core.annotation.Order;
+import org.springframework.core.env.Environment;
 import org.springframework.security.authentication.AuthenticationManager;
 import org.springframework.security.authentication.ProviderNotFoundException;
 import org.springframework.security.authorization.AuthenticatedAuthorizationManager;
@@ -37,6 +40,8 @@ public class SecurityConfig {
 
   private static final Logger logger = LoggerFactory.getLogger(SecurityConfig.class);
   public static final String API_KEY_HEADER = "X-API-KEY";
+  // Set by Spring Boot once the management server has started on a port separate from the server
+  private static final String LOCAL_MANAGEMENT_PORT = "local.management.port";
 
   private final byte[] apiSecret;
   private final byte[] oldApiSecret;
@@ -59,6 +64,25 @@ public class SecurityConfig {
 
   private static byte[] toBytes(String secret) {
     return secret == null || secret.isBlank() ? null : secret.getBytes(StandardCharsets.UTF_8);
+  }
+
+  /** Permits all requests on the internal management port. */
+  @Bean
+  @Order(Ordered.HIGHEST_PRECEDENCE)
+  public SecurityFilterChain managementSecurityFilterChain(HttpSecurity httpSecurity,
+      Environment environment) {
+    httpSecurity
+        .securityMatcher(request -> isManagementPort(request, environment))
+        .csrf(AbstractHttpConfigurer::disable)
+        .requestCache(RequestCacheConfigurer::disable)
+        .authorizeHttpRequests((authorize) -> authorize.anyRequest().permitAll());
+
+    return httpSecurity.build();
+  }
+
+  static boolean isManagementPort(HttpServletRequest request, Environment environment) {
+    var managementPort = environment.getProperty(LOCAL_MANAGEMENT_PORT, Integer.class);
+    return managementPort != null && managementPort == request.getLocalPort();
   }
 
   @Bean
