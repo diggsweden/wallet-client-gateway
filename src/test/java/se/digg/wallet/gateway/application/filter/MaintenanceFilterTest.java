@@ -48,7 +48,7 @@ class MaintenanceFilterTest {
         return null;
       },
       new ApplicationConfig.Maintenance(
-          List.of("/actuator/**", "/util/v0/client-configs", "/util/v0/maintenance-windows")));
+          List.of("/util/v0/client-configs", "/util/v0/maintenance-windows")));
 
   @Test
   void passesRequestsWhenNotInMaintenance() throws Exception {
@@ -93,8 +93,7 @@ class MaintenanceFilterTest {
   void servesAllowedPathsDuringMaintenance() throws Exception {
     flags.values.put("gateway.maintenance.enabled", true);
 
-    for (var path : List.of(
-        "/util/v0/client-configs", "/util/v0/maintenance-windows", "/actuator/health")) {
+    for (var path : List.of("/util/v0/client-configs", "/util/v0/maintenance-windows")) {
       var chain = new MockFilterChain();
       filter(path, chain);
       assertThat(chain.getRequest()).as(path).isNotNull();
