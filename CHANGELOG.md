@@ -5,11 +5,19 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.6.21] - 2026-11-30
+
+### Changed
+
+- Feat/actuator management port (#252)
+- Update diggsweden/wallet-ecosystem digest to 87d9898 (#246)
+
 ## [0.6.20] - 2026-11-27
 
 ### Fixed
 
 - Use otel span context for traceid (#251)
+
 
 ## [0.6.19] - 2026-11-26
 
@@ -870,6 +878,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Initial commit
 
 
+[0.6.21]: https://github.com/diggsweden/wallet-client-gateway/compare/v0.6.20..v0.6.21
 [0.6.20]: https://github.com/diggsweden/wallet-client-gateway/compare/v0.6.19..v0.6.20
 [0.6.19]: https://github.com/diggsweden/wallet-client-gateway/compare/v0.6.18..v0.6.19
 [0.6.18]: https://github.com/diggsweden/wallet-client-gateway/compare/v0.6.17..v0.6.18
