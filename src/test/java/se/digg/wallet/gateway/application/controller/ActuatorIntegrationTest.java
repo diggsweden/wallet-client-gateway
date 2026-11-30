@@ -4,11 +4,15 @@
 
 package se.digg.wallet.gateway.application.controller;
 
+import static org.assertj.core.api.Assertions.assertThat;
+
 import com.redis.testcontainers.RedisContainer;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.resttestclient.autoconfigure.AutoConfigureRestTestClient;
 import org.springframework.boot.test.context.SpringBootTest;
+import org.springframework.boot.test.web.server.LocalManagementPort;
+import org.springframework.boot.test.web.server.LocalServerPort;
 import org.springframework.boot.testcontainers.service.connection.ServiceConnection;
 import org.springframework.test.context.ActiveProfiles;
 import org.springframework.test.web.servlet.client.RestTestClient;
@@ -31,12 +35,48 @@ class ActuatorIntegrationTest {
   @Autowired
   private RestTestClient restClient;
 
+  @LocalServerPort
+  private int serverPort;
+
+  @LocalManagementPort
+  private int managementPort;
+
   @Test
-  void testActuatorHealthEndpoint() {
+  void managementPortIsSeparateFromServerPort() {
+    assertThat(managementPort).isNotEqualTo(serverPort);
+  }
+
+  @Test
+  void healthIsServedWithoutAuthenticationOnManagementPort() {
+    var response = managementClient().get()
+        .uri("/actuator/health")
+        .exchange();
+
+    response.expectStatus().isOk();
+  }
+
+  @Test
+  void prometheusIsServedWithoutAuthenticationOnManagementPort() {
+    var response = managementClient().get()
+        .uri("/actuator/prometheus")
+        .exchange();
+
+    response.expectStatus().isOk();
+  }
+
+  @Test
+  void actuatorIsNotPublicOnServerPort() {
     var response = restClient.get()
         .uri("/actuator/health")
         .exchange();
-    response.expectStatus().isOk();
+
+    response.expectStatus().value(status -> assertThat(status).isIn(401, 403, 404));
+  }
+
+  private RestTestClient managementClient() {
+    return RestTestClient.bindToServer()
+        .baseUrl("http://localhost:" + managementPort)
+        .build();
   }
 
 }
