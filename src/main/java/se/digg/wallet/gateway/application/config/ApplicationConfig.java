@@ -72,7 +72,7 @@ public record ApplicationConfig(
 
   /**
    * @param allowedPaths paths still served during a maintenance window, so clients can read the
-   *        window from the client config and probes keep working
+   *        window from the client config
    */
   public record Maintenance(@NotEmpty List<String> allowedPaths) {
     public Maintenance {

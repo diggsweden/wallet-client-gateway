@@ -45,7 +45,6 @@ properties:
   maintenance:
     # Served during a maintenance window; everything else gets 503 with Retry-After
     allowed-paths:
-      - "/actuator/**"
       - "/util/v0/client-configs"
       - "/util/v0/maintenance-windows"
 
