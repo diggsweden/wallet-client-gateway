@@ -8,7 +8,9 @@ import java.util.UUID;
 
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
+import org.slf4j.event.Level;
 import org.springframework.stereotype.Service;
+import se.digg.wallet.gateway.application.config.LogKey;
 import se.digg.wallet.gateway.domain.model.account.SecurityEnvelope;
 import se.digg.wallet.gateway.domain.model.account.SecurityEnvelopes;
 import se.digg.wallet.gateway.domain.model.hsm.DeviceStateRegistration;
@@ -20,6 +22,7 @@ import se.digg.wallet.gateway.domain.ports.outbound.HsmPort;
 
 @Service
 public class HsmService {
+
   private final Logger logger = LoggerFactory.getLogger(HsmService.class);
 
   private final HsmPort hsmPort;
@@ -33,15 +36,17 @@ public class HsmService {
   public DeviceStateRegistrationResult registerState(DeviceStateRegistration request,
       String accountId) {
 
-    logger.info("Register device state for account {}", accountId);
+    logger.atLevel(Level.DEBUG)
+        .addKeyValue(LogKey.ACCOUNT_ID.getValue(), accountId)
+        .log("Register device state for account id={}", accountId);
+
     DeviceStateRegistrationResult result = hsmPort.registerState(request);
 
     var clientId = result.clientId();
     if (clientId != null) {
-      logger.info("Save clientId {} to account {}", clientId, accountId);
       accountService.saveHsmClientId(result.clientId(), accountId);
     } else {
-      logger.info("Result clientId is null. Account {} not updated.", accountId);
+      logger.debug("Result HSM ClientId is null. Account id={} not updated.", accountId);
     }
 
     persistStateJws(result.stateJws(), accountId);
@@ -49,12 +54,22 @@ public class HsmService {
   }
 
   public HsmOperationResult submitAsync(HsmOperation request, String accountId) {
+
+    logger.atLevel(Level.INFO)
+        .addKeyValue(LogKey.ACCOUNT_ID.getValue(), accountId)
+        .log("Submit HSM Request for account id={}", accountId);
+
     HsmOperationResult result = hsmPort.submitAsync(withAccountState(request, accountId));
     persistStateJws(result.stateJws(), accountId);
     return result;
   }
 
   public HsmOperationResult getAsyncResult(UUID id, String accountId) {
+
+    logger.atLevel(Level.INFO)
+        .addKeyValue(LogKey.ACCOUNT_ID.getValue(), accountId)
+        .log("Find HSM Result id={} for account id={}", accountId);
+
     HsmOperationResult result = hsmPort.getAsyncResult(id);
     persistStateJws(result.stateJws(), accountId);
     return result;
@@ -77,6 +92,9 @@ public class HsmService {
 
   private void persistStateJws(String stateJws, String accountId) {
     if (stateJws == null) {
+      logger.atLevel(Level.DEBUG)
+          .addKeyValue(LogKey.ACCOUNT_ID.getValue(), accountId)
+          .log("HSM StateJws is null and not persisted to account id={}", accountId);
       return;
     }
     accountService.addAccountSecurityEnvelope(new SecurityEnvelope(stateJws), accountId);

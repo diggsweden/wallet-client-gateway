@@ -17,6 +17,7 @@ import se.digg.wallet.gateway.domain.ports.outbound.AttestationIssuerPort;
 
 @Service
 public class AttestationService {
+
   private final Logger logger = LoggerFactory.getLogger(AttestationService.class);
 
   @Autowired
@@ -24,11 +25,17 @@ public class AttestationService {
 
   public KeyAttestation createKeyAttestation(List<Jwk> keys, @Nullable String nonce) {
 
-    return attestationIssuerPort.createKeyAttestation(keys, nonce);
+    var keyAttestation = attestationIssuerPort.createKeyAttestation(keys, nonce);
+    logger.info("Create KeyAttestation");
+
+    return keyAttestation;
   }
 
   public WalletInstanceAttestation createWalletInstanceAttestation(Jwk key) {
 
-    return attestationIssuerPort.createWalletInstanceAttestation(key);
+    var walletInstanceAttestation = attestationIssuerPort.createWalletInstanceAttestation(key);
+    logger.info("Create WalletInstanceAttestation");
+
+    return walletInstanceAttestation;
   }
 }

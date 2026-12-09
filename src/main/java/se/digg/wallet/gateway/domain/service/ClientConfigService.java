@@ -20,10 +20,10 @@ import se.digg.wallet.gateway.domain.ports.outbound.FeatureFlagPort;
  */
 public class ClientConfigService {
 
+  private static final Logger logger = LoggerFactory.getLogger(ClientConfigService.class);
+
   static final String CACHE_GENERATION = "client.cache-generation";
   static final String FEATURE_PREFIX = "client.feature.";
-
-  private final Logger logger = LoggerFactory.getLogger(ClientConfigService.class);
 
   private final FeatureFlagPort featureFlagPort;
   private final MaintenanceService maintenanceService;
@@ -42,6 +42,7 @@ public class ClientConfigService {
   }
 
   public ClientConfig getClientConfig(ClientContext context) {
+    logger.trace("Serve Client Config");
     return new ClientConfig(cacheGeneration(context), evaluatedFeatures(context),
         maintenanceService.status().orElse(null));
   }
