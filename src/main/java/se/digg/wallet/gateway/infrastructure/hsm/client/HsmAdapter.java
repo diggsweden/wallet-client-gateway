@@ -5,8 +5,6 @@
 package se.digg.wallet.gateway.infrastructure.hsm.client;
 
 import java.util.UUID;
-import org.slf4j.Logger;
-import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.core.retry.RetryTemplate;
 import org.springframework.http.HttpStatus;
@@ -24,8 +22,6 @@ import se.digg.wallet.gateway.infrastructure.hsm.mapper.HsmClientMapper;
 @Component
 public class HsmAdapter implements HsmPort {
 
-  private final Logger logger = LoggerFactory.getLogger(HsmAdapter.class);
-
   @Autowired
   private HandlersApi hsmApi;
 
@@ -38,7 +34,6 @@ public class HsmAdapter implements HsmPort {
   @Override
   public DeviceStateRegistrationResult registerState(DeviceStateRegistration request) {
     var clientRequest = mapper.toClientRequest(request);
-    logger.info("Create State client request: {}", clientRequest);
     return hsmRetryTemplate.invoke(() -> {
       var result = hsmApi.createState(clientRequest);
       return mapper.toDomainResponse(result);
@@ -57,9 +52,7 @@ public class HsmAdapter implements HsmPort {
   public HsmOperationResult getAsyncResult(UUID id) {
     try {
       return hsmRetryTemplate.invoke(() -> {
-        logger.info("Find HSM result in remote service. id: {} in", id);
         var result = hsmApi.taskResponse(id);
-        logger.info("HSM result from remote service: {}", result);
         return mapper.toDomainResponse(result);
       });
 

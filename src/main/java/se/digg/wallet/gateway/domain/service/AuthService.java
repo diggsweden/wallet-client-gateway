@@ -19,9 +19,11 @@ import java.util.Optional;
 import java.util.UUID;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
+import org.slf4j.event.Level;
 import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
 import org.springframework.web.client.RestClientResponseException;
+import se.digg.wallet.gateway.application.config.LogKey;
 import se.digg.wallet.gateway.domain.model.account.Account;
 import se.digg.wallet.gateway.domain.model.auth.AuthChallengeDto;
 import se.digg.wallet.gateway.domain.model.auth.ValidateAuthChallengeRequestDto;
@@ -32,7 +34,7 @@ import se.digg.wallet.gateway.infrastructure.auth.model.AuthChallengeCacheValue;
 
 @Service
 public class AuthService {
-  private final Logger log = LoggerFactory.getLogger(AuthService.class);
+  private final Logger logger = LoggerFactory.getLogger(AuthService.class);
 
   private final ChallengeCache challengeCache;
   private final WalletAccountAdapter walletAccountAdapter;
@@ -46,11 +48,20 @@ public class AuthService {
     var ecKey = getPublicEcKey(accountId, keyId);
 
     if (ecKey.isEmpty()) {
+      logger.atLevel(Level.WARN)
+          .addKeyValue(LogKey.ACCOUNT_ID.getValue(), accountId)
+          .addKeyValue(LogKey.DEVICE_KEY_ID.getValue(), keyId)
+          .log("Initialize Auth Challenge failed, accountId={}, keyId={}", accountId, keyId);
+
       // generate nonce but do not cache it
       // rate limit this case harshly
-      log.info("Challenge init verification failed. accountId={}, keyId={}", accountId, keyId);
       return new AuthChallengeDto(AuthChallengeCacheValue.generateNonce());
     }
+
+    logger.atLevel(Level.DEBUG)
+        .addKeyValue(LogKey.ACCOUNT_ID.getValue(), accountId)
+        .addKeyValue(LogKey.DEVICE_KEY_ID.getValue(), keyId)
+        .log("Initialize Auth Challenge, accountId={}, keyId={}", accountId, keyId);
 
     var challenge = AuthChallengeCacheValue.generate(accountId, ecKey.get());
     challengeCache.store(challenge);
@@ -66,7 +77,7 @@ public class AuthService {
 
       var challengeValue = challengeCache.get(nonce);
       if (challengeValue.isEmpty()) {
-        log.info("Invalid nonce {}", nonce);
+        logger.warn("Validate Auth Challenge failed. Invalid nonce={}", nonce);
         return Optional.empty();
       }
 
@@ -74,31 +85,38 @@ public class AuthService {
       var ecPublicJwk = JWK.parse(challengeValue.get().publicKey()).toECKey();
 
       if (!signedJwt.getHeader().getKeyID().equals(ecPublicJwk.getKeyID())) {
-        log.info("KeyID not match");
+        logger.atLevel(Level.INFO)
+            .addKeyValue(LogKey.ACCOUNT_ID.getValue(), accountId)
+            .log("Validate Auth Challenge failed. KeyID miss match. AccountId={}", accountId);
         return Optional.empty();
       }
       JWSVerifier verifier = new ECDSAVerifier(ecPublicJwk);
 
       if (signedJwt.verify(verifier)) {
-        log.debug("Account {} challenge verified", accountId);
+        logger.atLevel(Level.DEBUG)
+            .addKeyValue(LogKey.ACCOUNT_ID.getValue(), accountId)
+            .log("Auth Challenge validation success. AccountId={}", accountId);
         return Optional.of(new ValidationResult(accountId));
       } else {
-        log.info("Auth challenge not verified for account {}", accountId);
+        logger.atLevel(Level.INFO)
+            .addKeyValue(LogKey.ACCOUNT_ID.getValue(), accountId)
+            .log("Auth Challenge validation failed. AccountId={}", accountId);
         return Optional.empty();
       }
     } catch (ParseException parseException) {
-      log.info("Unable to parse claimset of signed JWT, deny authchallange. Cause {}",
-          parseException.getMessage());
+      logger.warn("Auth Challenge failure. Unable to parse claimset of signed JWT. {}",
+          parseException.getMessage(), parseException);
       return Optional.empty();
     } catch (JOSEException joseException) {
-      log.info("Unable to verify auth challenge {}", joseException.getMessage());
+      logger.warn("Auth Challenge key encryption failure. {}", joseException.getMessage(),
+          joseException);
       return Optional.empty();
     }
   }
 
   private Optional<ECKey> getPublicEcKey(String accountId, String keyId) {
     if (accountId == null) {
-      log.info("Account ID is empty, cannot handle auth challange");
+      logger.info("Unable to handle Auth Challenge. AccountId is empty.");
       return Optional.empty();
     }
 
@@ -108,12 +126,14 @@ public class AuthService {
       account = walletAccountAdapter.getAccount(accountUuid);
 
     } catch (IllegalArgumentException e) {
-      log.info("No account present with id {}. Not a valid UUID.", accountId, e);
+      logger.info("No account present for accountId={}. Not a valid UUID.", accountId, e);
       return Optional.empty();
 
     } catch (RestClientResponseException e) {
       if (HttpStatus.NOT_FOUND == e.getStatusCode()) {
-        log.info("No account present with id {}", accountId);
+        logger.atLevel(Level.INFO)
+            .addKeyValue(LogKey.ACCOUNT_ID.getValue(), accountId)
+            .log("No account present for accountId={}.", accountId);
         return Optional.empty();
       } else {
         throw e;
@@ -124,7 +144,9 @@ public class AuthService {
       Jwk publicKey = account.deviceKey();
 
       if (!keyId.equals(publicKey.kid())) {
-        log.info("Device key id {} does not match the deviceKey on accountId {}", keyId, accountId);
+        logger.atLevel(Level.INFO)
+            .addKeyValue(LogKey.ACCOUNT_ID.getValue(), accountId)
+            .log("Device keyId={} miss match, accountId={}", keyId, accountId);
         return Optional.empty();
       }
       ECKey publicEcKey = new ECKey.Builder(
@@ -138,8 +160,8 @@ public class AuthService {
       return Optional.of(publicEcKey.toPublicJWK());
 
     } catch (ParseException parseException) {
-      log.info("Unable to parse claimset of signed JWT, deny authchallange. Cause {}",
-          parseException.getMessage());
+      logger.info("Unable to parse claimset of signed JWT. {}",
+          parseException.getMessage(), parseException);
       return Optional.empty();
     }
   }

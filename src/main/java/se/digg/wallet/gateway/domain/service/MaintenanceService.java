@@ -54,6 +54,9 @@ public class MaintenanceService {
     var window = window().filter(w -> !w.hasEnded(now));
 
     if (featureFlagPort.getBoolean(ENABLED, false, ClientContext.empty())) {
+
+      logger.trace("Serve Maintenance Status");
+
       return Optional.of(new MaintenanceStatus(
           window.map(MaintenanceWindow::startsAt).orElse(null),
           window.map(MaintenanceWindow::endsAt).orElse(null),
@@ -91,7 +94,7 @@ public class MaintenanceService {
       return Optional.of(new MaintenanceWindow(Instant.parse(startsAt), Instant.parse(endsAt)));
     } catch (DateTimeParseException | IllegalArgumentException e) {
       logger.warn("Ignoring invalid maintenance window {}={} {}={}: {}",
-          STARTS_AT, startsAt, ENDS_AT, endsAt, e.getMessage());
+          STARTS_AT, startsAt, ENDS_AT, endsAt, e.getMessage(), e);
       return Optional.empty();
     }
   }

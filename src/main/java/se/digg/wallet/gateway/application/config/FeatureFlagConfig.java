@@ -39,11 +39,27 @@ public class FeatureFlagConfig {
         .build());
 
     var api = OpenFeatureAPI.getInstance();
+
+    api.onProviderConfigurationChanged(
+        eventDetails -> logger.info("Feature flag provider {} configuration reloaded. Changes={}",
+            eventDetails.getProviderName(), eventDetails.getFlagsChanged()));
+    api.onProviderReady(
+        eventDetails -> logger.info("Feature flag provider {} ready. Source file={}",
+            eventDetails.getProviderName(), filePath));
+    api.onProviderStale(
+        eventDetails -> logger.warn("Feature flag provider {} stale. {}",
+            eventDetails.getProviderName(), eventDetails.getMessage()));
+    api.onProviderError(
+        eventDetails -> logger.error("Feature flag provider {} error. {}",
+            eventDetails.getProviderName(), eventDetails.getMessage()));
+
     try {
       api.setProviderAndWait(DOMAIN, provider);
     } catch (OpenFeatureError e) {
       // Keep starting: every flag falls back to its safe default until the file becomes readable.
-      logger.warn("Feature flag provider not ready, flags use defaults. File: {}", filePath, e);
+      logger.warn(
+          "Feature flag provider initialization failure={}. Flags use default values. Source file={}",
+          e.getMessage(), filePath, e);
     }
     return api;
   }
