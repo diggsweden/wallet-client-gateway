@@ -184,10 +184,15 @@ just lint-fix
 1. Install plugins:
 
    - [Checkstyle for Java](https://marketplace.visualstudio.com/items?itemName=shengchen.vscode-checkstyle)
+
    - [markdownlint](https://marketplace.visualstudio.com/items?itemName=DavidAnson.vscode-markdownlint)
+
    - [PMD for Java](https://marketplace.visualstudio.com/items?itemName=cracrayol.pmd-java)
+
    - [Prettier](https://marketplace.visualstudio.com/items?itemName=esbenp.prettier-vscode)
+
    - [ShellCheck](https://marketplace.visualstudio.com/items?itemName=timonwong.shellcheck)
+
    - [shell-format](https://marketplace.visualstudio.com/items?itemName=foxundermoon.shell-format) version 7.2.5
 
      **Note 1:** There is
