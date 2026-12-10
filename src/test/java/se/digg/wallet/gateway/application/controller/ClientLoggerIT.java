@@ -42,7 +42,7 @@ import se.digg.wallet.gateway.application.mapper.clientconfig.ClientContextMappe
 @WalletAccountMock
 @Testcontainers
 @ActiveProfiles("test")
-class ClientLoggerIntegrationTest {
+class ClientLoggerIT {
 
   private static final String MESSAGE =
       "Wallet says: åäö, progress 100%, placeholder {} [] <> and %s";

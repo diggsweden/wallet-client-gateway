@@ -25,7 +25,7 @@ import se.digg.wallet.gateway.application.controller.util.RedisTestConfiguration
 @Testcontainers
 @ActiveProfiles("test")
 @AutoConfigureRestTestClient
-class ActuatorIntegrationTest {
+class ActuatorIT {
 
 
   @Container

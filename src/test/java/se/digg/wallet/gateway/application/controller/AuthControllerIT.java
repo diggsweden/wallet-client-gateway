@@ -51,7 +51,7 @@ import se.digg.wallet.gateway.infrastructure.auth.cache.ChallengeCache;
 @WalletAccountMock
 @ActiveProfiles("test")
 @AutoConfigureRestTestClient
-class AuthControllerIntegrationTest {
+class AuthControllerIT {
 
   @Container
   @ServiceConnection

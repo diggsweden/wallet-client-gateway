@@ -45,7 +45,7 @@ import se.digg.wallet.gateway.application.controller.util.WalletR2psMock;
 @WalletR2psMock
 @Testcontainers
 @ActiveProfiles("test")
-class HsmControllerIntegrationTest {
+class HsmControllerIT {
 
   private static final String REGISTER_STATE_URL = "/hsm/v0/device-states";
   private static final String HSM_REQUESTS_URL = "/hsm/v0/requests";

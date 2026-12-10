@@ -45,7 +45,7 @@ import se.digg.wallet.gateway.application.controller.util.WalletAccountMock;
 @WalletAccountMock
 @Testcontainers
 @ActiveProfiles("test")
-class DpopTokenAuthenticationComponentTest {
+class DpopTokenAuthenticationComponentIT {
 
   private static final String PATH = "/private/user/session/test";
   private static final String API_KEY = "my_secret_key";

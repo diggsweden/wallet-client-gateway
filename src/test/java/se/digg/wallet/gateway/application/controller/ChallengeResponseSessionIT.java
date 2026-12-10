@@ -28,7 +28,7 @@ import se.digg.wallet.gateway.application.controller.util.ChallengeResponseSessi
 @WalletAccountMock
 @Testcontainers
 @ActiveProfiles("test")
-class ChallengeResponseSessionIntegrationTest {
+class ChallengeResponseSessionIT {
 
   @Container
   @ServiceConnection

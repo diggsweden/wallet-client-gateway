@@ -49,7 +49,7 @@ import static org.assertj.core.api.Assertions.assertThat;
 @WalletProviderMock
 @Testcontainers
 @ActiveProfiles("test")
-public class KeyAttestationIntegrationTest {
+public class KeyAttestationIT {
 
   @Container
   @ServiceConnection

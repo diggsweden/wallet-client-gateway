@@ -43,7 +43,7 @@ import static org.assertj.core.api.Assertions.assertThat;
 @WalletAccountMock
 @Testcontainers
 @ActiveProfiles("test")
-class LoteProviderIntegrationTest {
+class LoteProviderIT {
 
   private static final String ACCOUNT_ID = UUID.randomUUID().toString();
 

@@ -188,7 +188,7 @@ lint-java-fmt-fix:
 # ▪ Run tests
 [group('test')]
 test:
-    @mise exec -- mvn --batch-mode --no-transfer-progress test
+    @mise exec -- mvn --batch-mode --no-transfer-progress verify
 
 # ==================================================================================== #
 # BUILD - Build project
