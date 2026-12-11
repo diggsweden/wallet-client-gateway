@@ -201,7 +201,7 @@ public class AuthenticationApiComponentTest {
   }
 
   @Test
-  void validChallengeServesSession() {
+  void validChallengeServesSessionWithANewId() {
 
     var validationResult = new AuthService.ValidationResult(ACCOUNT_ID.toString());
     when(authService.validateChallenge(any())).thenReturn(Optional.of(validationResult));
@@ -234,7 +234,9 @@ public class AuthenticationApiComponentTest {
         .getResponseBody();
 
     assertThat(sessionResponse).isNotNull();
-    assertThat(sessionResponse.getSessionId()).isNotEmpty().isEqualTo(SESSION_ID);
+    assertThat(sessionResponse.getSessionId()).isNotEmpty()
+        .isNotEqualTo(SESSION_ID)
+        .isEqualTo(mockHttpSession.getId());
   }
 
   @Test
@@ -272,8 +274,50 @@ public class AuthenticationApiComponentTest {
     assertThat(challengeResponseCount("success")).isEqualTo(before + 1);
   }
 
+  @Test
+  void a_rejected_v1_challenge_response_is_counted_as_v1_failure() {
+
+    when(authService.validateChallengeV1(any())).thenReturn(Optional.empty());
+    double before = challengeResponseCount("v1", "failure");
+    double v0Before = challengeResponseCount("v0", "failure");
+
+    client
+        .post()
+        .uri("/public/auth/v1/session/response")
+        .body(AuthChallengeRequest.builder().signedJwt("signed.jwt.test").build())
+        .exchange()
+        .expectStatus()
+        .isUnauthorized();
+
+    assertThat(challengeResponseCount("v1", "failure")).isEqualTo(before + 1);
+    assertThat(challengeResponseCount("v0", "failure")).isEqualTo(v0Before);
+  }
+
+  @Test
+  void a_validated_v1_challenge_response_is_counted_as_v1_success() {
+
+    var validationResult = new AuthService.ValidationResult(ACCOUNT_ID.toString());
+    when(authService.validateChallengeV1(any())).thenReturn(Optional.of(validationResult));
+    double before = challengeResponseCount("v1", "success");
+
+    client
+        .post()
+        .uri("/public/auth/v1/session/response")
+        .body(AuthChallengeRequest.builder().signedJwt("signed.jwt.test").build())
+        .exchange()
+        .expectStatus()
+        .isOk();
+
+    assertThat(challengeResponseCount("v1", "success")).isEqualTo(before + 1);
+  }
+
   private double challengeResponseCount(String outcome) {
+    return challengeResponseCount("v0", outcome);
+  }
+
+  private double challengeResponseCount(String version, String outcome) {
     return meterRegistry.get("gateway.auth.challenge_response")
+        .tag("version", version)
         .tag("outcome", outcome)
         .counter()
         .count();

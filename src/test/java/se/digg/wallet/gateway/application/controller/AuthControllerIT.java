@@ -12,6 +12,7 @@ import static org.junit.jupiter.api.Assertions.assertNotNull;
 import com.github.tomakehurst.wiremock.WireMockServer;
 import com.nimbusds.jose.Algorithm;
 import com.nimbusds.jose.JOSEException;
+import com.nimbusds.jose.JOSEObjectType;
 import com.nimbusds.jose.JWSAlgorithm;
 import com.nimbusds.jose.JWSHeader;
 import com.nimbusds.jose.JWSSigner;
@@ -132,6 +133,44 @@ class AuthControllerIT {
   }
 
   @Test
+  void v1ChallengeResponseCreatesSession() throws Exception {
+    // own client: the shared one keeps the SESSION cookie between tests
+    var restClient = RestTestClient.bindToServer().build();
+    var key = generateKey();
+    stubAccount(key);
+
+    var challenge = restClient.get()
+        .uri("http://localhost:%s/public/auth/session/challenge?accountId=%s&keyId=%s"
+            .formatted(port, ACCOUNT_ID, KEY_ID))
+        .header(SecurityConfig.API_KEY_HEADER, applicationConfig.apisecret())
+        .exchange()
+        .expectStatus()
+        .is2xxSuccessful()
+        .expectBody(AuthChallengeDto.class)
+        .returnResult()
+        .getResponseBody();
+
+    var signedJwt = createSignedJwt(key, challenge.nonce());
+    var postBody = new ValidateAuthChallengeRequestDto(signedJwt);
+
+    restClient.post()
+        .uri("http://localhost:%s/public/auth/v1/session/response".formatted(port))
+        .body(postBody)
+        .header("content-type", "application/json")
+        .header(SecurityConfig.API_KEY_HEADER, applicationConfig.apisecret())
+        .exchange()
+        .expectStatus()
+        .is2xxSuccessful()
+        .expectHeader()
+        .exists(SessionConfig.SESSION_HEADER)
+        .expectBody(SessionResponse.class)
+        .value(sessionResponse -> {
+          assertNotNull(sessionResponse);
+          assertThat(sessionResponse.getSessionId()).isNotBlank();
+        });
+  }
+
+  @Test
   void testTooBigChallengeResponse() throws Exception {
     var postBody = new ValidateAuthChallengeRequestDto("a".repeat(20000));
 
@@ -185,12 +224,17 @@ class AuthControllerIT {
   private String createSignedJwt(ECKey ecJwk, String nonce) throws JOSEException {
     JWSSigner signer = new ECDSASigner(ecJwk);
     JWTClaimsSet claimsSet = new JWTClaimsSet.Builder()
-        .claim("accountId", ACCOUNT_ID)
         .claim("nonce", nonce)
+        .audience(applicationConfig.authChallenge().audience())
+        .subject(ACCOUNT_ID)
+        .issueTime(new Date())
         .expirationTime(new Date(new Date().getTime() + 60 * 1000))
         .build();
     SignedJWT signedJwt = new SignedJWT(
-        new JWSHeader.Builder(JWSAlgorithm.ES256).keyID(ecJwk.getKeyID()).build(),
+        new JWSHeader.Builder(JWSAlgorithm.ES256)
+            .type(new JOSEObjectType("wallet-auth-challenge+jwt"))
+            .keyID(ecJwk.getKeyID())
+            .build(),
         claimsSet);
 
     signedJwt.sign(signer);

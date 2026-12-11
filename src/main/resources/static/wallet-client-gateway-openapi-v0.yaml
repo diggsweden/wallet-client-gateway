@@ -299,28 +299,34 @@ paths:
         - $ref: '#/components/parameters/Wallet-App-Version'
         - $ref: '#/components/parameters/Wallet-App-Build'
       requestBody:
-        description: Challenge response
-        content:
-          application/json:
-            schema:
-              $ref: '#/components/schemas/AuthChallengeRequest'
-            example:
-              signedJwt: insert.signed.jwt
-        required: true
+        $ref: '#/components/requestBodies/ChallengeResponse'
       responses:
         '200':
-          description: Session created
-          headers:
-            session:
-              description: Session ID
-              deprecated: true
-              style: simple
-              schema:
-                type: string
-          content:
-            application/json:
-              schema:
-                $ref: '#/components/schemas/SessionResponse'
+          $ref: '#/components/responses/SessionCreated'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        'default':
+          $ref: '#/components/responses/default'
+
+  /public/auth/v1/session/response:
+    post:
+      tags:
+        - Authentication
+      summary: Request new Session
+      description: >-
+        Creates a new Session from a given Challenge. The signed JWT must have header typ "wallet-auth-challenge+jwt" and claims nonce, aud (the gateway's public URL), sub (the account id) and iat.
+      operationId: validateChallengeV1
+      parameters:
+        - $ref: '#/components/parameters/Wallet-Device-OS'
+        - $ref: '#/components/parameters/Wallet-Device-OS-Version'
+        - $ref: '#/components/parameters/Wallet-Device-Model'
+        - $ref: '#/components/parameters/Wallet-App-Version'
+        - $ref: '#/components/parameters/Wallet-App-Build'
+      requestBody:
+        $ref: '#/components/requestBodies/ChallengeResponse'
+      responses:
+        '200':
+          $ref: '#/components/responses/SessionCreated'
         '401':
           $ref: '#/components/responses/Unauthorized'
         'default':
@@ -529,6 +535,16 @@ paths:
           $ref: '#/components/responses/default'
 
 components:
+  requestBodies:
+    ChallengeResponse:
+      description: Challenge response
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/AuthChallengeRequest'
+          example:
+            signedJwt: insert.signed.jwt
+      required: true
   parameters:
     Wallet-Device-OS:
       name: Wallet-Device-OS
@@ -579,6 +595,19 @@ components:
         maxLength: 20
 
   responses:
+    SessionCreated:
+      description: Session created
+      headers:
+        session:
+          description: Session ID
+          deprecated: true
+          style: simple
+          schema:
+            type: string
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/SessionResponse'
     Unauthorized:
       description: Unauthorized
     Forbidden:
