@@ -28,6 +28,8 @@ properties:
     baseurl: http://
   challenge-cache:
     ttl-seconds: 30
+  # auth-challenge.audience (required, PROPERTIES_AUTHCHALLENGE_AUDIENCE): expected aud of the
+  # signed challenge JWT, the gateway's public URL. Set by the deploy environment.
   # flagd flag definition file, polled for changes (mount e.g. a ConfigMap here)
   feature-flags:
     file-path: /etc/wallet-client-gateway/feature-flags.json

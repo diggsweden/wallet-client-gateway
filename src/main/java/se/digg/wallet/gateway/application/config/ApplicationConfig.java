@@ -23,6 +23,7 @@ public record ApplicationConfig(
     @NotNull Walletprovider walletprovider,
     @NotNull Walletaccount walletaccount,
     @NotNull ChallengeCache challengeCache,
+    @NotNull AuthChallenge authChallenge,
     @NotNull WalletR2ps walletR2ps,
     @NotNull FeatureFlags featureFlags,
     @NotNull ClientConfig clientConfig,
@@ -54,6 +55,12 @@ public record ApplicationConfig(
   }
 
   public record ChallengeCache(@NotBlank int ttlSeconds) {
+  }
+
+  /**
+   * @param audience expected {@code aud} of the signed challenge JWT, the gateway's public URL
+   */
+  public record AuthChallenge(@NotBlank String audience) {
   }
 
   public record FeatureFlags(@NotBlank String filePath) {

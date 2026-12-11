@@ -42,6 +42,7 @@ public class LoteProviderAdapterTest {
           null,
           null,
           null,
+          null,
           null);
     }
 
@@ -72,6 +73,7 @@ public class LoteProviderAdapterTest {
           null,
           null,
           null,
+          null,
           List.of());
     }
 
@@ -95,6 +97,7 @@ public class LoteProviderAdapterTest {
           null,
           List.of(),
           List.of(),
+          null,
           null,
           null,
           null,

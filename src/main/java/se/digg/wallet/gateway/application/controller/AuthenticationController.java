@@ -25,11 +25,14 @@ public class AuthenticationController implements AuthenticationApi {
 
   private final AuthService authService;
   private final ChallengeResponseAuthenticationMetrics metrics;
+  private final HttpServletRequest request;
 
+  // request is a proxy to the current request, safe to inject into this singleton
   public AuthenticationController(AuthService authService,
-      ChallengeResponseAuthenticationMetrics metrics) {
+      ChallengeResponseAuthenticationMetrics metrics, HttpServletRequest request) {
     this.authService = authService;
     this.metrics = metrics;
+    this.request = request;
   }
 
   @Override
@@ -61,9 +64,26 @@ public class AuthenticationController implements AuthenticationApi {
     return ResponseEntity.status(401).build();
   }
 
+  @Override
+  public ResponseEntity<SessionResponse> validateChallengeV1(
+      AuthChallengeRequest authChallengeRequest) {
+    var validationResult = authService.validateChallengeV1(authChallengeRequest.getSignedJwt());
+    if (validationResult.isEmpty()) {
+      metrics.recordFailureV1();
+      return ResponseEntity.status(401).build();
+    }
+
+    createAndSaveSession(request, validationResult.get());
+    metrics.recordSuccessV1();
+    return ResponseEntity.ok(
+        SessionResponse.builder().sessionId(request.getSession(false).getId()).build());
+  }
+
   private void createAndSaveSession(
       HttpServletRequest req, AuthService.ValidationResult validationResult) {
     var session = req.getSession(true);
+    // new id at every login, so a session id known before login is never authenticated
+    req.changeSessionId();
     var auth = new ChallengeResponseAuthentication(validationResult.accountId());
     var context = SecurityContextHolder.getContext();
     context.setAuthentication(auth);
