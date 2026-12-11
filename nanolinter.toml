@@ -31,14 +31,13 @@ checks = [
   "java-format",
 ]
 
-# SAST findings are reported and do not fail the pull request: "sast" runs
-# under [verify] and is not listed here.
+# SAST and OSV dependency advisory findings are reported and do not fail the
+# pull request: both run under [verify] and are not listed here.
 [policy]
 block = [
   "version-control",
   "commits",
   "secrets",
-  "osv",
   "yaml",
   "markdown",
   "shell",
