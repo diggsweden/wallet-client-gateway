@@ -11,21 +11,18 @@ import org.springframework.mock.web.MockHttpServletRequest;
 import org.springframework.mock.web.MockHttpServletResponse;
 import se.digg.wallet.gateway.application.controller.util.WithSpanContext;
 
-class ServerTimingFilterTest {
+class TracingResponseFilterTest {
 
-  private final ServerTimingFilter filter = new ServerTimingFilter();
+  private final TracingResponseFilter filter = new TracingResponseFilter();
 
   @Test
   @WithSpanContext(sampled = false)
-  void adds_current_trace_id_before_response_commit_and_preserves_existing_metrics()
+  void adds_current_trace_id_before_response_commit()
       throws Exception {
     var response = new MockHttpServletResponse();
-    response.addHeader("Server-Timing", "cache;dur=2");
 
     filter.doFilter(new MockHttpServletRequest(), response, (request, downstreamResponse) -> {
-      assertThat(response.getHeaders("Server-Timing")).containsExactly(
-          "cache;dur=2",
-          "trace-id;desc=\"%s\"".formatted(WithSpanContext.DEFAULT_TRACE_ID));
+      assertThat(response.getHeaders("Trace-Id")).containsExactly(WithSpanContext.DEFAULT_TRACE_ID);
       downstreamResponse.flushBuffer();
     });
 
@@ -40,6 +37,6 @@ class ServerTimingFilterTest {
         (request, downstreamResponse) -> downstreamResponse.flushBuffer());
 
     assertThat(response.isCommitted()).isTrue();
-    assertThat(response.getHeader("Server-Timing")).isNull();
+    assertThat(response.getHeader("Trace-Id")).isNull();
   }
 }

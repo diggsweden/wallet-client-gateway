@@ -13,7 +13,7 @@ import java.io.IOException;
 import org.jspecify.annotations.NonNull;
 import org.springframework.web.filter.OncePerRequestFilter;
 
-public class ServerTimingFilter extends OncePerRequestFilter {
+public class TracingResponseFilter extends OncePerRequestFilter {
 
   @Override
   protected void doFilterInternal(
@@ -23,8 +23,7 @@ public class ServerTimingFilter extends OncePerRequestFilter {
 
     var spanContext = Span.current().getSpanContext();
     if (spanContext.isValid()) {
-      response.addHeader("Server-Timing",
-          "trace-id;desc=\"%s\"".formatted(spanContext.getTraceId()));
+      response.setHeader("Trace-Id", spanContext.getTraceId());
     }
 
     filterChain.doFilter(request, response);

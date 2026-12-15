@@ -12,13 +12,13 @@ import org.springframework.web.filter.ShallowEtagHeaderFilter;
 import se.digg.wallet.gateway.api.v0.ClientUtilsApi;
 import se.digg.wallet.gateway.application.filter.ClientContextMdcFilter;
 import se.digg.wallet.gateway.application.filter.MaintenanceFilter;
-import se.digg.wallet.gateway.application.filter.ServerTimingFilter;
+import se.digg.wallet.gateway.application.filter.TracingResponseFilter;
 
 @Configuration
 public class FilterConfig {
 
   private static final int CLIENT_CONTEXT_MDC_ORDER = Ordered.HIGHEST_PRECEDENCE;
-  private static final int SERVER_TIMING_ORDER = CLIENT_CONTEXT_MDC_ORDER + 5;
+  private static final int TRACING_RESPONSE_ORDER = CLIENT_CONTEXT_MDC_ORDER + 5;
   private static final int MAINTENANCE_ORDER = CLIENT_CONTEXT_MDC_ORDER + 10;
   private static final int CLIENT_CONFIG_ETAG_ORDER = Ordered.LOWEST_PRECEDENCE;
 
@@ -30,9 +30,9 @@ public class FilterConfig {
   }
 
   @Bean
-  public FilterRegistrationBean<ServerTimingFilter> serverTimingFilterRegistration() {
-    var registration = new FilterRegistrationBean<>(new ServerTimingFilter());
-    registration.setOrder(SERVER_TIMING_ORDER);
+  public FilterRegistrationBean<TracingResponseFilter> tracingResponseFilterRegistration() {
+    var registration = new FilterRegistrationBean<>(new TracingResponseFilter());
+    registration.setOrder(TRACING_RESPONSE_ORDER);
     return registration;
   }
 
