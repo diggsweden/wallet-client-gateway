@@ -34,6 +34,8 @@ properties:
     baseurl: http://localhost:${wiremock.r2ps.port:0}
   challenge-cache:
     ttl-seconds: 10
+  auth-challenge:
+    audience: https://client-gateway.test
   feature-flags:
     file-path: src/test/resources/feature-flags.json
   client-config:
