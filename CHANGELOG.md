@@ -5,6 +5,32 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.6.23] - 2026-12-15
+
+### Added
+
+- Add trace-id in response header (#262)
+- Add explicit dependency to opentelemetry-api (#254)
+
+### Changed
+
+- Update docker.io/library/eclipse-temurin:27-jdk-alpine docker digest to 3ce6707 (#261)
+- Lock file maintenance (#232)
+- Update cgr.dev/chainguard/jre:latest docker digest to 8f845e0 (#236)
+- Report osv advisories as non-blocking (#259)
+- Update forge-ci to v0.96.6
+- Update mise non-major (#191)
+- Lint fix
+- Migrate workflows to forge-ci
+- Migrate checks to nanolinter
+- Append and adjust app logging (#256)
+
+### Fixed
+
+- Validate challenge jwt claims in v1 session response (#258)
+- Run Testcontainers integration tests in Maven failsafe
+- Fix list indentation in DEVELOPMENT.md
+
 ## [0.6.22] - 2026-12-01
 
 ### Removed
@@ -18,13 +44,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Feat/actuator management port (#252)
 - Update diggsweden/wallet-ecosystem digest to 87d9898 (#246)
 
-
 ## [0.6.20] - 2026-11-27
 
 ### Fixed
 
 - Use otel span context for traceid (#251)
-
 
 ## [0.6.19] - 2026-11-26
 
@@ -45,14 +69,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Remove unused brave tracing bridge (#248)
 - Remove obsolete launchpad lote-providers (#243)
 
-
 ## [0.6.18] - 2026-11-06
 
 ### Changed
 
 - Migrate workflows to reusable-ci v3 (#242)
 - Update valkey/valkey docker tag to v9.1.3 (#240)
-
 
 ## [0.6.17] - 2026-11-06
 
@@ -90,7 +112,6 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Remove the optional datatype for generated models (#223)
 - Remove webuild from lote providers config (#222)
 
-
 ## [0.6.15] - 2026-10-15
 
 ### Added
@@ -101,7 +122,6 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 - Bump openapi-generator-maven-plugin to 7.26.0 (#216)
 
-
 ## [0.6.14] - 2026-10-13
 
 ### Changed
@@ -110,13 +130,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Update org.wiremock.integrations:wiremock-spring-boot to v4.4.3 (#217)
 - Update actions/setup-java action to v6 (#213)
 
-
 ## [0.6.13] - 2026-10-12
 
 ### Changed
 
 - Move formatter to validate step (#215)
-
 
 ## [0.6.12] - 2026-10-12
 
@@ -151,7 +169,6 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Remove api diff from maven lifecycle due to ssl issues with env(#210)
 - Remove mise paranoid setting (#200)
 
-
 ## [0.6.11] - 2026-09-23
 
 ### Added
@@ -174,7 +191,6 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Raise commit description length limit and shorten maven commit (#186)
 - Revoke account key operations in api-spec (#184)
 
-
 ## [0.6.10] - 2026-09-14
 
 ### Added
@@ -185,13 +201,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 - Hsm retry on recoverable failure (#181)
 
-
 ## [0.6.9] - 2026-08-28
 
 ### Removed
 
 - Remove default values for api-key (#175)
-
 
 ## [0.6.8] - 2026-08-28
 
@@ -207,13 +221,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 - Api spec and log fix (#176)
 
-
 ## [0.6.7] - 2026-08-11
 
 ### Changed
 
 - Feat/api key rotation (#174)
-
 
 ## [0.6.6] - 2026-07-31
 
@@ -227,20 +239,17 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 - Fix minor spelling errors in README
 
-
 ## [0.6.5] - 2026-07-28
 
 ### Changed
 
 - Generate wallet provider api client (#170)
 
-
 ## [0.6.4] - 2026-07-27
 
 ### Changed
 
 - Log request and response separately (#169)
-
 
 ## [0.6.3] - 2026-07-21
 
@@ -258,13 +267,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Api component test improvements (#166)
 - Api component tests (#165)
 
-
 ## [0.6.2] - 2026-07-02
 
 ### Removed
 
 - Remove old account clients (#162)
-
 
 ## [0.6.1] - 2026-07-01
 
@@ -276,7 +283,6 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 - Store HSM clientId and stateJws on the account (#160)
 - Bump rest-api-linter to v2.0.0 (#161)
-
 
 ## [0.6.0] - 2026-06-12
 
@@ -294,7 +300,6 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 - Remove sonarqube integration
 
-
 ## [0.5.8] - 2026-05-18
 
 ### Changed
@@ -302,20 +307,17 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Merge pull request #151 from diggsweden/feat/hsm-register-state-response
 - Extend register state response model
 
-
 ## [0.5.7] - 2026-05-13
 
 ### Fixed
 
 - Fix formatting (#150)
 
-
 ## [0.5.6] - 2026-05-13
 
 ### Changed
 
 - Update hsm to point to new service (#147)
-
 
 ## [0.5.5] - 2026-05-13
 
@@ -333,7 +335,6 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 - Email and personal identity number are now optional (#145)
 - Fix sha (#149)
-
 
 ## [0.5.4] - 2026-05-08
 
@@ -356,7 +357,6 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Fix lint issue
 - Fix tests
 
-
 ## [0.5.2] - 2026-05-07
 
 ### Added
@@ -371,7 +371,6 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Fixed
 
 - Exclude path with exact match (#139)
-
 
 ## [0.5.1] - 2026-04-24
 
@@ -397,7 +396,6 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 - Use main version of reusable integration script
 - Bump reusable integration workflow
-
 
 ## [0.5.0] - 2026-04-01
 
@@ -427,20 +425,17 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Test(ecosystem): temporarily disable local tests to verify ecosystem
 - Allow any signed format
 
-
 ## [0.4.11] - 2026-03-18
 
 ### Changed
 
 - Clean up to use reusable ci 2.7
 
-
 ## [0.4.10] - 2026-03-18
 
 ### Changed
 
 - Use reusable-ci 2.7.0
-
 
 ## [0.4.9] - 2026-03-18
 
@@ -456,7 +451,6 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Fixed
 
 - Validate wua authentication
-
 
 ## [0.4.8] - 2026-03-16
 
@@ -486,13 +480,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Remove unnecessary dependencies
 - Remove keycloak and oidc login
 
-
 ## [0.4.7] - 2026-03-04
 
 ### Fixed
 
 - Use reuseable-ci 2.6.1
-
 
 ## [0.4.6] - 2026-03-04
 
@@ -500,13 +492,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 - Remove wua/v2 (#108)
 
-
 ## [0.4.5] - 2026-02-26
 
 ### Removed
 
 - Remove path for accounts v1
-
 
 ## [0.4.4] - 2026-02-23
 
@@ -519,7 +509,6 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Remove comment
 - Remove wua/v3 endpoint
 
-
 ## [0.4.3] - 2026-02-11
 
 ### Changed
@@ -530,7 +519,6 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 - Remove wua endpoints with versions
 - Remove wua v2 endpoint
-
 
 ## [0.4.2] - 2026-02-05
 
@@ -551,7 +539,6 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Handle empty or null nonce when creating wua
 - Format log parameters
 
-
 ## [0.4.1] - 2026-02-03
 
 ### Added
@@ -570,7 +557,6 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 - License format
 - Increase header length for commit messages
-
 
 ## [0.4.0] - 2026-01-26
 
@@ -605,7 +591,6 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Remove warnings for exceptions not thrown
 - Remove deprecated PMD rule
 
-
 ## [0.3.1] - 2026-01-14
 
 ### Added
@@ -628,7 +613,6 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Removed
 
 - Remove some exclusions and make records more immutable
-
 
 ## [0.3.0] - 2026-01-07
 
@@ -657,7 +641,6 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Fix pmd issues
 - Correct lintwarnings for docs,container
 
-
 ## [0.2.9] - 2025-12-08
 
 ### Added
@@ -682,7 +665,6 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Refactor v2 to v1 to match path
 - Update dependency org.springframework.boot:spring-boot-starter-parent to v3.5.8 (#62)
 
-
 ## [0.2.8] - 2025-11-24
 
 ### Added
@@ -695,13 +677,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Update java non-major (#58)
 - Update github actions (#57)
 
-
 ## [0.2.7] - 2025-11-20
 
 ### Fixed
 
 - Change redis properties to correct spring boot property
-
 
 ## [0.2.6] - 2025-11-20
 
@@ -715,13 +695,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Merge pull request #49 from diggsweden/renovate/major-java-major
 - Update java major
 
-
 ## [0.2.5] - 2025-11-19
 
 ### Changed
 
 - Change in memory session and cache to redis
-
 
 ## [0.2.4] - 2025-11-17
 
@@ -735,7 +713,6 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Lock file maintenance (#50)
 - Update java non-major (#48)
 - Update diggsweden/reusable-ci action to v2.2.3 (#47)
-
 
 ## [0.2.3] - 2025-11-12
 
@@ -761,7 +738,6 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Merge pull request #35 from diggsweden/renovate/cgr.dev-chainguard-jre-latest
 - Update cgr.dev/chainguard/jre:latest docker digest to 14dc2fa
 
-
 ## [0.2.2] - 2025-11-03
 
 ### Added
@@ -783,13 +759,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Use base renovate config
 - Adjust schedule
 
-
 ## [0.2.1] - 2025-10-16
 
 ### Fixed
 
 - Fix typo
-
 
 ## [0.2.0] - 2025-10-16
 
@@ -806,13 +780,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Use reusable-ci v1
 - Document style change
 
-
 ## [0.1.6] - 2025-10-02
 
 ### Fixed
 
 - Adapt jreleaser artfiact name
-
 
 ## [0.1.5] - 2025-10-01
 
@@ -839,13 +811,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Open actuator path
 - Markdown linting conflicting with changelog
 
-
 ## [0.1.4] - 2025-09-16
 
 ### Removed
 
 - Remove cache from jar build
-
 
 ## [0.1.3] - 2025-09-16
 
@@ -853,20 +823,17 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 - Add missing jar gen to release
 
-
 ## [0.1.2] - 2025-09-16
 
 ### Removed
 
 - Remove deploy from release yml
 
-
 ## [0.1.1] - 2025-09-16
 
 ### Added
 
 - Add jreleaser for releases
-
 
 ## [0.1.0] - 2025-09-15
 
@@ -884,67 +851,5 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Disable dependency review workflow
 - Initial commit
 
-
-[0.6.22]: https://github.com/diggsweden/wallet-client-gateway/compare/v0.6.21..v0.6.22
-[0.6.21]: https://github.com/diggsweden/wallet-client-gateway/compare/v0.6.20..v0.6.21
-[0.6.20]: https://github.com/diggsweden/wallet-client-gateway/compare/v0.6.19..v0.6.20
-[0.6.19]: https://github.com/diggsweden/wallet-client-gateway/compare/v0.6.18..v0.6.19
-[0.6.18]: https://github.com/diggsweden/wallet-client-gateway/compare/v0.6.17..v0.6.18
-[0.6.17]: https://github.com/diggsweden/wallet-client-gateway/compare/v0.6.16..v0.6.17
-[0.6.16]: https://github.com/diggsweden/wallet-client-gateway/compare/v0.6.15..v0.6.16
-[0.6.15]: https://github.com/diggsweden/wallet-client-gateway/compare/v0.6.14..v0.6.15
-[0.6.14]: https://github.com/diggsweden/wallet-client-gateway/compare/v0.6.13..v0.6.14
-[0.6.13]: https://github.com/diggsweden/wallet-client-gateway/compare/v0.6.12..v0.6.13
-[0.6.12]: https://github.com/diggsweden/wallet-client-gateway/compare/v0.6.11..v0.6.12
-[0.6.11]: https://github.com/diggsweden/wallet-client-gateway/compare/v0.6.10..v0.6.11
-[0.6.10]: https://github.com/diggsweden/wallet-client-gateway/compare/v0.6.9..v0.6.10
-[0.6.9]: https://github.com/diggsweden/wallet-client-gateway/compare/v0.6.8..v0.6.9
-[0.6.8]: https://github.com/diggsweden/wallet-client-gateway/compare/v0.6.7..v0.6.8
-[0.6.7]: https://github.com/diggsweden/wallet-client-gateway/compare/v0.6.6..v0.6.7
-[0.6.6]: https://github.com/diggsweden/wallet-client-gateway/compare/v0.6.5..v0.6.6
-[0.6.5]: https://github.com/diggsweden/wallet-client-gateway/compare/v0.6.4..v0.6.5
-[0.6.4]: https://github.com/diggsweden/wallet-client-gateway/compare/v0.6.3..v0.6.4
-[0.6.3]: https://github.com/diggsweden/wallet-client-gateway/compare/v0.6.2..v0.6.3
-[0.6.2]: https://github.com/diggsweden/wallet-client-gateway/compare/v0.6.1..v0.6.2
-[0.6.1]: https://github.com/diggsweden/wallet-client-gateway/compare/v0.6.0..v0.6.1
-[0.6.0]: https://github.com/diggsweden/wallet-client-gateway/compare/v0.5.8..v0.6.0
-[0.5.8]: https://github.com/diggsweden/wallet-client-gateway/compare/v0.5.7..v0.5.8
-[0.5.7]: https://github.com/diggsweden/wallet-client-gateway/compare/v0.5.6..v0.5.7
-[0.5.6]: https://github.com/diggsweden/wallet-client-gateway/compare/v0.5.5..v0.5.6
-[0.5.5]: https://github.com/diggsweden/wallet-client-gateway/compare/v0.5.4..v0.5.5
-[0.5.4]: https://github.com/diggsweden/wallet-client-gateway/compare/v0.5.2..v0.5.4
-[0.5.2]: https://github.com/diggsweden/wallet-client-gateway/compare/v0.5.1..v0.5.2
-[0.5.1]: https://github.com/diggsweden/wallet-client-gateway/compare/v0.5.0..v0.5.1
-[0.5.0]: https://github.com/diggsweden/wallet-client-gateway/compare/v0.4.11..v0.5.0
-[0.4.11]: https://github.com/diggsweden/wallet-client-gateway/compare/v0.4.10..v0.4.11
-[0.4.10]: https://github.com/diggsweden/wallet-client-gateway/compare/v0.4.9..v0.4.10
-[0.4.9]: https://github.com/diggsweden/wallet-client-gateway/compare/v0.4.8..v0.4.9
-[0.4.8]: https://github.com/diggsweden/wallet-client-gateway/compare/v0.4.7..v0.4.8
-[0.4.7]: https://github.com/diggsweden/wallet-client-gateway/compare/v0.4.6..v0.4.7
-[0.4.6]: https://github.com/diggsweden/wallet-client-gateway/compare/v0.4.5..v0.4.6
-[0.4.5]: https://github.com/diggsweden/wallet-client-gateway/compare/v0.4.4..v0.4.5
-[0.4.4]: https://github.com/diggsweden/wallet-client-gateway/compare/v0.4.3..v0.4.4
-[0.4.3]: https://github.com/diggsweden/wallet-client-gateway/compare/v0.4.2..v0.4.3
-[0.4.2]: https://github.com/diggsweden/wallet-client-gateway/compare/v0.4.1..v0.4.2
-[0.4.1]: https://github.com/diggsweden/wallet-client-gateway/compare/v0.4.0..v0.4.1
-[0.4.0]: https://github.com/diggsweden/wallet-client-gateway/compare/v0.3.1..v0.4.0
-[0.3.1]: https://github.com/diggsweden/wallet-client-gateway/compare/v0.3.0..v0.3.1
-[0.3.0]: https://github.com/diggsweden/wallet-client-gateway/compare/v0.2.9..v0.3.0
-[0.2.9]: https://github.com/diggsweden/wallet-client-gateway/compare/v0.2.8..v0.2.9
-[0.2.8]: https://github.com/diggsweden/wallet-client-gateway/compare/v0.2.7..v0.2.8
-[0.2.7]: https://github.com/diggsweden/wallet-client-gateway/compare/v0.2.6..v0.2.7
-[0.2.6]: https://github.com/diggsweden/wallet-client-gateway/compare/v0.2.5..v0.2.6
-[0.2.5]: https://github.com/diggsweden/wallet-client-gateway/compare/v0.2.4..v0.2.5
-[0.2.4]: https://github.com/diggsweden/wallet-client-gateway/compare/v0.2.3..v0.2.4
-[0.2.3]: https://github.com/diggsweden/wallet-client-gateway/compare/v0.2.2..v0.2.3
-[0.2.2]: https://github.com/diggsweden/wallet-client-gateway/compare/v0.2.1..v0.2.2
-[0.2.1]: https://github.com/diggsweden/wallet-client-gateway/compare/v0.2.0..v0.2.1
-[0.2.0]: https://github.com/diggsweden/wallet-client-gateway/compare/v0.1.6..v0.2.0
-[0.1.6]: https://github.com/diggsweden/wallet-client-gateway/compare/v0.1.5..v0.1.6
-[0.1.5]: https://github.com/diggsweden/wallet-client-gateway/compare/v0.1.4..v0.1.5
-[0.1.4]: https://github.com/diggsweden/wallet-client-gateway/compare/v0.1.3..v0.1.4
-[0.1.3]: https://github.com/diggsweden/wallet-client-gateway/compare/v0.1.2..v0.1.3
-[0.1.2]: https://github.com/diggsweden/wallet-client-gateway/compare/v0.1.1..v0.1.2
-[0.1.1]: https://github.com/diggsweden/wallet-client-gateway/compare/v0.1.0..v0.1.1
 
 <!-- generated by git-cliff -->
