@@ -30,9 +30,13 @@ externalDocs:
   url: https://to.be.decided.xx
 servers:
   - url: '/'
+# Two tracks: the challenge-response session, or a DPoP-bound access token. A request with an
+# Authorization header is on the token track; its session, if any, is ignored.
 security:
   - ApiKeyScheme: []
     SessionIdScheme: []
+  - ApiKeyScheme: []
+    DPoPScheme: []
 tags:
   - name: API-info
     description: Information about the API
@@ -486,7 +490,9 @@ paths:
       tags:
         - HSM
       summary: Save the device state
-      description: Save the latest state using the device key.
+      description: |
+        Save the latest state using the device key. With a DPoP-bound access token, deviceKey must
+        be the key the token is bound to.
       operationId: saveState
       parameters:
         - $ref: '#/components/parameters/Wallet-Device-OS'
