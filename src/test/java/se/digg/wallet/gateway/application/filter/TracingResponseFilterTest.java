@@ -1,0 +1,42 @@
+// SPDX-FileCopyrightText: 2026 Digg - Agency for Digital Government
+//
+// SPDX-License-Identifier: EUPL-1.2
+
+package se.digg.wallet.gateway.application.filter;
+
+import static org.assertj.core.api.Assertions.assertThat;
+
+import org.junit.jupiter.api.Test;
+import org.springframework.mock.web.MockHttpServletRequest;
+import org.springframework.mock.web.MockHttpServletResponse;
+import se.digg.wallet.gateway.application.controller.util.WithSpanContext;
+
+class TracingResponseFilterTest {
+
+  private final TracingResponseFilter filter = new TracingResponseFilter();
+
+  @Test
+  @WithSpanContext(sampled = false)
+  void adds_current_trace_id_before_response_commit()
+      throws Exception {
+    var response = new MockHttpServletResponse();
+
+    filter.doFilter(new MockHttpServletRequest(), response, (request, downstreamResponse) -> {
+      assertThat(response.getHeaders("Trace-Id")).containsExactly(WithSpanContext.DEFAULT_TRACE_ID);
+      downstreamResponse.flushBuffer();
+    });
+
+    assertThat(response.isCommitted()).isTrue();
+  }
+
+  @Test
+  void continues_without_adding_a_header_when_there_is_no_current_span() throws Exception {
+    var response = new MockHttpServletResponse();
+
+    filter.doFilter(new MockHttpServletRequest(), response,
+        (request, downstreamResponse) -> downstreamResponse.flushBuffer());
+
+    assertThat(response.isCommitted()).isTrue();
+    assertThat(response.getHeader("Trace-Id")).isNull();
+  }
+}
