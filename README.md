@@ -28,6 +28,29 @@ spring.security.oauth2.resourceserver.jwt:
   jws-algorithms: ES256
 ```
 
+### Two tracks
+
+The API has two separate ways to authenticate, on the same paths:
+
+- **Session track:** the challenge-response session in the `SESSION` header, with `X-API-KEY`.
+- **Token track:** a request with an `Authorization` header. It needs a DPoP-bound access token
+  (`Authorization: DPoP <token>` and a `DPoP` proof) and `X-API-KEY`. It never reads or creates a
+  session, also when the request carries one. A failed request gets 401 with a `WWW-Authenticate:
+  DPoP` challenge.
+
+Public paths and API-key-only paths (`api-key-paths`) work the same on both tracks and ignore the
+`Authorization` header.
+
+To move an app to the token track:
+
+1. Get a DPoP-bound access token from the authorization server, bound to the device key.
+2. Send `Authorization: DPoP <token>` and a `DPoP` proof with every request, instead of `SESSION`.
+3. Stop calling `/public/auth/session/*`, and put the wallet with `PUT /v0/wallets` instead of
+   `POST /v0/accounts`.
+
+With a token, `deviceKey` in `PUT /v0/wallets` and `POST /hsm/v0/device-states` must be the key the
+token is bound to.
+
 ## Development
 
 To run the application locally, see docker-compose/README.md

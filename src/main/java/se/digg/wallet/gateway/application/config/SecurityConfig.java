@@ -16,6 +16,7 @@ import org.springframework.context.annotation.Configuration;
 import org.springframework.core.Ordered;
 import org.springframework.core.annotation.Order;
 import org.springframework.core.env.Environment;
+import org.springframework.http.HttpHeaders;
 import org.springframework.security.authentication.AuthenticationManager;
 import org.springframework.security.authentication.ProviderNotFoundException;
 import org.springframework.security.authorization.AuthenticatedAuthorizationManager;
@@ -26,6 +27,7 @@ import org.springframework.security.config.annotation.web.builders.HttpSecurity;
 import org.springframework.security.config.annotation.web.configuration.EnableWebSecurity;
 import org.springframework.security.config.annotation.web.configurers.AbstractHttpConfigurer;
 import org.springframework.security.config.annotation.web.configurers.RequestCacheConfigurer;
+import org.springframework.security.config.http.SessionCreationPolicy;
 import org.springframework.security.oauth2.jwt.JwtDecoder;
 import org.springframework.security.web.SecurityFilterChain;
 import org.springframework.security.web.access.intercept.RequestAuthorizationContext;
@@ -85,9 +87,9 @@ public class SecurityConfig {
     return managementPort != null && managementPort == request.getLocalPort();
   }
 
+  /** The session track: the challenge-response session and the API key. */
   @Bean
-  public SecurityFilterChain defaultSecurityFilterChain(HttpSecurity httpSecurity,
-      ObjectProvider<JwtDecoder> jwtDecoder) {
+  public SecurityFilterChain defaultSecurityFilterChain(HttpSecurity httpSecurity) {
     httpSecurity
         .csrf(AbstractHttpConfigurer::disable)
         // Unused by this stateless API (no redirect-based login flow); disabling it avoids
@@ -97,13 +99,44 @@ public class SecurityConfig {
             .anyRequest()
             .access(gatewayAuthorizationMgr()));
 
-    // Enabled when the authorization server's JWKS is configured
-    // (spring.security.oauth2.resourceserver.jwt.jwk-set-uri)
-    if (jwtDecoder.getIfAvailable() != null) {
+    return httpSecurity.build();
+  }
+
+  /**
+   * The token track: requests with an Authorization header, outside the public and API-key-only
+   * paths, authenticate with a DPoP-bound access token and the API key only, without a session.
+   * Enabled when the authorization server's JWKS is configured
+   * (spring.security.oauth2.resourceserver.jwt.jwk-set-uri); otherwise it matches no request.
+   */
+  @Bean
+  @Order(Ordered.HIGHEST_PRECEDENCE + 1)
+  public SecurityFilterChain tokenSecurityFilterChain(HttpSecurity httpSecurity,
+      ObjectProvider<JwtDecoder> jwtDecoder) {
+    boolean enabled = jwtDecoder.getIfAvailable() != null;
+    httpSecurity
+        .securityMatcher(request -> enabled && isTokenRequest(request))
+        .csrf(AbstractHttpConfigurer::disable)
+        .requestCache(RequestCacheConfigurer::disable)
+        // Never reads or creates a session, also when the request carries one
+        .sessionManagement(session -> session
+            .sessionCreationPolicy(SessionCreationPolicy.STATELESS))
+        .authorizeHttpRequests((authorize) -> authorize
+            .anyRequest()
+            .access((authentication, context) -> new AuthorizationDecision(
+                DpopTokenAuthentication.isTokenAuthentication(authentication.get())
+                    && hasValidApiKey(context.getRequest()))));
+
+    if (enabled) {
       DpopTokenAuthentication.configure(httpSecurity);
     }
 
     return httpSecurity.build();
+  }
+
+  boolean isTokenRequest(HttpServletRequest request) {
+    return request.getHeader(HttpHeaders.AUTHORIZATION) != null
+        && !isPublicPath(request)
+        && !isApiKeyPath(request);
   }
 
   // Disables auto config of user repository. Also the parent that the token chain's ProviderManager
@@ -142,8 +175,7 @@ public class SecurityConfig {
         return new AuthorizationDecision(apiKeyGranted);
       }
 
-      boolean authGranted = checkIfGranted(challengeResponseMgr.authorize(authentication, context))
-          || DpopTokenAuthentication.isTokenAuthentication(authentication.get());
+      boolean authGranted = checkIfGranted(challengeResponseMgr.authorize(authentication, context));
       return new AuthorizationDecision(apiKeyGranted && authGranted);
     };
   }
