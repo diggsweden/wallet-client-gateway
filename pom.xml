@@ -11,7 +11,7 @@
   <parent>
     <groupId>org.springframework.boot</groupId>
     <artifactId>spring-boot-starter-parent</artifactId>
-    <version>4.1.2</version>
+    <version>4.2.0</version>
     <relativePath />
   </parent>
 
@@ -64,15 +64,15 @@
     <opentelemetry.version>1.68.0</opentelemetry.version>
     <formatter-maven-plugin.version>2.29.0</formatter-maven-plugin.version>
     <maven-checkstyle-plugin.version>3.6.0</maven-checkstyle-plugin.version>
-    <checkstyle.version>14.3.0</checkstyle.version>
+    <checkstyle.version>14.5.0</checkstyle.version>
     <maven-pmd-plugin.version>3.28.0</maven-pmd-plugin.version>
     <spotbugs-maven-plugin.version>4.10.5.0</spotbugs-maven-plugin.version>
     <record-builder.version>53</record-builder.version>
-    <openapi-generator-maven-plugin.version>7.26.0</openapi-generator-maven-plugin.version>
-    <build-helper-maven-plugin.version>3.6.2</build-helper-maven-plugin.version>
+    <openapi-generator-maven-plugin.version>7.28.0</openapi-generator-maven-plugin.version>
+    <build-helper-maven-plugin.version>3.9.0</build-helper-maven-plugin.version>
     <openapi-diff-maven.version>2.1.7</openapi-diff-maven.version>
     <jacoco-maven-plugin.version>0.8.16</jacoco-maven-plugin.version>
-    <download-maven-plugin.version>2.1.0</download-maven-plugin.version>
+    <download-maven-plugin.version>2.2.0</download-maven-plugin.version>
 
     <external-apispec.path>${project.basedir}/src/main/resources/external-apispec</external-apispec.path>
     <account-apispec.filename>wallet-account-openapi-v0.yaml</account-apispec.filename>
@@ -111,7 +111,7 @@
       embedded in spring-boot-starter-parent 4.0.6 -->
       <groupId>org.apache.tomcat.embed</groupId>
       <artifactId>tomcat-embed-core</artifactId>
-      <version>11.0.27</version>
+      <version>11.0.30</version>
     </dependency>
     <dependency>
       <groupId>org.springframework.boot</groupId>
@@ -124,7 +124,7 @@
     <dependency>
       <groupId>org.springdoc</groupId>
       <artifactId>springdoc-openapi-starter-webmvc-ui</artifactId>
-      <version>3.2.0</version>
+      <version>3.3.0</version>
     </dependency>
     <dependency>
       <groupId>org.openapitools</groupId>
@@ -134,7 +134,7 @@
     <dependency>
       <groupId>com.nimbusds</groupId>
       <artifactId>nimbus-jose-jwt</artifactId>
-      <version>10.10</version>
+      <version>10.11.1</version>
     </dependency>
     <dependency>
       <groupId>io.opentelemetry</groupId>
@@ -208,7 +208,7 @@
     <dependency>
       <groupId>com.redis</groupId>
       <artifactId>testcontainers-redis</artifactId>
-      <version>3.0.0</version>
+      <version>3.0.1</version>
       <scope>test</scope>
     </dependency>
     <dependency>
@@ -220,7 +220,7 @@
     <dependency>
       <groupId>org.awaitility</groupId>
       <artifactId>awaitility</artifactId>
-      <version>4.3.0</version>
+      <version>4.4.0</version>
       <scope>test</scope>
     </dependency>
   </dependencies>
@@ -313,7 +313,7 @@
       <plugin>
         <groupId>org.apache.maven.plugins</groupId>
         <artifactId>maven-surefire-plugin</artifactId>
-        <version>3.6.1</version>
+        <version>3.7.0</version>
         <configuration>
           <argLine>
             @{argLine} -javaagent:${settings.localRepository}/org/mockito/mockito-core/${mockito.version}/mockito-core-${mockito.version}.jar
@@ -323,7 +323,7 @@
       <plugin>
         <groupId>org.apache.maven.plugins</groupId>
         <artifactId>maven-failsafe-plugin</artifactId>
-        <version>3.6.1</version>
+        <version>3.7.0</version>
         <configuration>
           <argLine>
             @{argLine} -javaagent:${settings.localRepository}/org/mockito/mockito-core/${mockito.version}/mockito-core-${mockito.version}.jar
