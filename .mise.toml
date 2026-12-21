@@ -29,5 +29,5 @@ maven = "3.9.16"
 "aqua:hadolint/hadolint" = "v2.16.1"
 "pipx:reuse" = "6.3.0"
 "forgejo:itiquette/gommitlint" = { version = "0.94.5", api_url = "https://codefloe.com/api/v1" }
-"aqua:opengrep/opengrep" = "1.33.1"
+"aqua:opengrep/opengrep" = "2.1.0"
 "aqua:google/osv-scanner" = "2.7.1"
