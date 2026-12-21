@@ -23,7 +23,7 @@ jobs:
     # Pinned to a commit for supply-chain safety (an unpinned @main ref would execute
     # whatever lands upstream, including a compromised commit, with no review gate).
     # Renovate keeps this current via frequent, CI-gated automerge - see renovate.json.
-    uses: diggsweden/wallet-ecosystem/.github/workflows/reusable-integration.yml@fa21d96d617e6a11a4995ac6cd2bf4082ba1c428 # main
+    uses: diggsweden/wallet-ecosystem/.github/workflows/reusable-integration.yml@94f683bdd24c7ec0faacd2f5d2ffdc3c25c2d521 # main
     with:
       service-name: wallet-client-gateway
       service-repo: ${{ github.repository }}
